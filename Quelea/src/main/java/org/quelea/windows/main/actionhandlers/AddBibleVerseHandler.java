@@ -103,7 +103,8 @@ public class AddBibleVerseHandler {
                 passageNumber = passageNumber + "-" + lastNumber;
             }
         }
-        String summary = firstVerse.getChapter().getBook() + " " + passageNumber + "\n" + b.getBibleName();
+        String summary = firstVerse.getChapter().getBook() + " " + passageNumber +
+            "\n" + b.getBibleName() + "\n" + firstVerse.getChapter().getBook() + "\n" + firstVerse.getChapter().getNum();
         BiblePassage replacement = new BiblePassage(summary, newVerses.toArray(new BibleVerse[0]), theme, passage.getMulti());
         if (passage.isParallel()) {
             replacement = replacement.withVersions(passage.getBibleVersions(), passage.getChosenReferences());

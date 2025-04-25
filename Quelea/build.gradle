@@ -22,7 +22,7 @@ plugins {
     id 'io.github.ben-manes.versions' version '0.67.0'
 }
 
-configurations.all {
+configurations.configureEach {
     resolutionStrategy {
         cacheChangingModulesFor 0, 'seconds'
     }
@@ -64,7 +64,7 @@ ext {
     WindowsInstaller64="dist/standalone/" + ext.WindowsInstaller64Name
 }
 
-tasks.withType(JavaCompile) {
+tasks.withType(JavaCompile).configureEach {
     configure(options) {
         options.compilerArgs << '-Xlint:deprecation' << '-Xlint:unchecked'
     }
@@ -312,7 +312,7 @@ tasks.register('zipMacPackr', Zip) {
     }
 }
 
-runPackr.finalizedBy(zipMacPackr);
+runPackr.finalizedBy(zipMacPackr)
 
 tasks.register('dist', GradleBuild) {
     tasks = ['labelcheck', 'downloadJres', 'downloadGStreamer', 'createQueleaExe64', 'copyToDist', 'tar', 'runPackr', 'izpack', 'innosetup', 'releaseSummary']
